@@ -55,3 +55,7 @@ Detalhes, limites e custos de cada um: [`docs/01-ambiente-e-escolha.md`](docs/01
    texto está dublada? Alguma saiu em inglês, muda ou com sotaque de Portugal?
 3. **Comece pequeno.** Dublar as 20 primeiras falas de um personagem, ouvir e ajustar custa minutos; descobrir um
    defeito depois de gerar o jogo inteiro custa dias (ou dinheiro de pod).
+
+## Licença
+
+[MIT](LICENSE): use, copie, modifique e distribua à vontade, mantendo o aviso de copyright.
