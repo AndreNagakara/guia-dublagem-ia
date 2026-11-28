@@ -3,12 +3,26 @@
 Ninguém ouve 30 mil falas. Os juízes acham os defeitos antes do jogador; **o ouvido de quem dubla decide** o que
 eles não decidem (gosto, emoção, "essa voz não é ele").
 
+**Cada juiz devolve um de três estados**, e todo agente deve tratar os três do mesmo jeito:
+
+| estado | quando | efeito |
+|---|---|---|
+| **aprovado** | medida válida dentro da porta | segue |
+| **reprovado** | medida válida fora da porta | tomada nova (ou fica o original) |
+| **inconclusivo** | fala curta demais para o juiz, confiança baixa ou medida indisponível | **não reprova**; registre e, se o personagem acumular muitos, ouça uma amostra |
+
+Guarde no registro o estado e o valor de cada juiz por tomada: é o que permite reauditar depois sem gerar de novo.
+
 ## 1. Texto
 
 Whisper (`large-v3-turbo` com faster-whisper; em AMD, pelo PyTorch) transcreve a tomada; semelhança com o texto
 pedido ≥ 0,9 (`difflib.SequenceMatcher` sobre texto normalizado; números por extenso com `num2words`). Ignore nomes
 próprios do jogo, risadas e gaguejos (o Whisper não transcreve, e isso gera alarme falso). Em fala de até ~3
-sílabas, não reprove só pelo texto.
+sílabas, não reprove só pelo texto (estado inconclusivo).
+
+Semelhança alta não garante sentido certo: 90% de texto pode esconder um "não" que sumiu. Confira à parte as
+**palavras críticas** de cada fala: **negações** (não, nunca, nem), **números** e **nomes**. Se uma delas falta ou
+muda, a tomada é reprovada mesmo com nota boa. Registre também WER/CER se quiser comparar modelos entre si.
 
 ## 2. Sotaque (obrigatório, sempre por ferramenta)
 
@@ -25,8 +39,8 @@ Modelos de voz puxam sotaque europeu. Medido: um modelo marcou pt-PT em ~60% dos
   **pacote final**, por personagem.
 - Calibre com **controles positivos**: gere de propósito uma voz com sotaque europeu; se o juiz não acusar, ele está
   quebrado.
-- Limite honesto: o juiz de pt concordou com o ouvido humano em ~53% das falas que marcou. Serve para varrer e
-  escolher entre tomadas, não como prova.
+- Limite honesto: das falas que o juiz de pt **marcou** como europeias, o ouvido humano concordou em ~53% (é a
+  precisão dos alarmes, não a acurácia geral). Serve para varrer e escolher entre tomadas, não como prova.
 - Personagem que continua europeu: perfil novo e **redublar o personagem inteiro** (trocar o perfil só nas falas
   ruins faz a voz mudar entre falas).
 
@@ -85,7 +99,20 @@ Efeito medido de cada comando no tempo (× a duração sem comando), no Drama 3:
 **3. Montagem**: acelera até 1,2× (`atempo`, sem mudar o tom), com até 0,25 s além do fim do ator se houver
 silêncio. Regra de caber: `fala ≤ (janela + 0,1) × 1,2`.
 
-**4. Encurtar o texto**, só o que nem assim cabe: meta de sílabas = sílabas × fator, mirando 92% do teto. Reescreva
+As três folgas de tempo do guia têm funções diferentes:
+
+| folga | onde | para quê |
+|---|---|---|
+| +0,28 s | duração **pedida** ao OmniVoice (`03`) | dar ar ao modelo sem deixá-lo inventar palavras |
+| +0,1 s | regra de **caber** | margem de medida (corte de silêncio nas pontas) |
+| até +0,25 s | **montagem** | invadir o silêncio que o arquivo original ainda tem depois do ator |
+
+**4. Encurtar o texto**, só o que nem assim cabe:
+```
+meta de sílabas = sílabas × (duração permitida ÷ duração prevista) × 0,92
+duração permitida = (janela + 0,1) × 1,2
+```
+Reescreva
 mantendo o sentido; avise quem dubla das perdas (nome cortado, palavrão que saiu). A legenda do jogo não muda
 sozinha.
 

@@ -12,6 +12,14 @@ seu bolso. Você também pode ler e seguir à mão.
 > plataforma de mods, **nunca redistribua o áudio original do jogo** (o método aqui monta o mod a partir dos
 > arquivos do próprio jogador), deixe claro que as vozes são geradas por IA e não use a voz de ninguém fora desse
 > contexto.
+>
+> - Reconstruir os arquivos na máquina do jogador evita redistribuir o áudio do jogo, mas **não dá, sozinho,
+>   autorização** para publicar vozes sintéticas parecidas com as de atores reais. Antes de publicar um mod, leia
+>   os termos do jogo, da plataforma de mods e a **licença de cada modelo** (o Drama 3, por exemplo, usa a Fish
+>   Audio Community License).
+> - Não envie gravações de atores para serviços ou máquinas de terceiros sem avaliar se você pode.
+> - **Alternativa sem semelhança com ninguém**: vozes **originais** inventadas pelo modelo a partir de uma
+>   descrição escrita (no Drama 3, `"voice": "none"` + a descrição entre colchetes, ver `docs/04-drama3.md`).
 
 ## Por onde começar
 

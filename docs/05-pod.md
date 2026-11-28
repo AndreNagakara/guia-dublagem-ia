@@ -7,6 +7,17 @@ pod parado no minuto em que acaba.
 **Métrica para comparar**: segundos de áudio gerado por segundo de pod, contando subida e julgamento. Num pod bem
 regulado medimos ~14 s de áudio por segundo de máquina (falas curtas de jogo, método simples).
 
+Não misture as métricas, elas medem coisas diferentes:
+
+| métrica | o que conta | exemplo medido |
+|---|---|---|
+| tomadas brutas por minuto | tudo o que o motor gerou, aprovado ou não | — |
+| **falas aprovadas por minuto** | falas que passaram nos juízes (o que interessa para o prazo) | ~90/min (completo) e ~210/min (simples), RTX PRO 6000 |
+| segundos de áudio bruto por segundo de pod | velocidade do motor | ~14 s/s (método simples, falas curtas) |
+| segundos de áudio **aprovado** por segundo de pod | velocidade útil, já descontadas as reprovadas | calcule no seu teste |
+
+Planeje o custo pelas falas **aprovadas**, não pelas tomadas geradas.
+
 ## 1. Antes de ligar (em casa, de graça)
 
 - [ ] Textos, direção, matriz de tempo, perfis e listas prontos. **Calibre a pressa** no modo em que vai gerar
@@ -44,8 +55,14 @@ regulado medimos ~14 s de áudio por segundo de máquina (falas curtas de jogo, 
 ## 4. Ligado: piloto automático e vigilância
 
 - Tudo destacado no pod: `(setsid bash script.sh > log 2>&1 < /dev/null &)` (um `nohup &` simples prende o SSH).
-- **Vigia de parada** num processo separado: STOP quando terminar, quando falhar sem conserto, ou após 45 min sem
-  arquivo novo; teto de horas opcional. Ele usa a chave da API que o próprio pod expõe no ambiente.
+- **Teto de horas e de gasto: obrigatórios.** Antes de ligar, combine com a pessoa quanto ela autoriza gastar e
+  converta em horas (US$ ÷ preço/h). O vigia para o pod nesse teto, terminado ou não.
+- **Vigia de parada** num processo separado: STOP quando terminar, quando falhar sem conserto, após 45 min sem
+  arquivo novo, ou no teto de horas. Ele usa a chave da API que o próprio pod expõe no ambiente.
+- **Um segundo vigia fora do pod** (no seu PC, pela API do provedor): se o pod travar inteiro, o vigia de dentro
+  trava junto. O de fora confere o teto e o andamento e dá STOP se o pod não responde.
+- **Confira as regras do provedor antes de cada pod**: o que acontece com os arquivos no STOP e se o disco/volume
+  continua cobrando parado mudam de provedor para provedor e de tipo de armazenamento. Não suponha.
 - **Piloto**: instala (2 tentativas), sobe o motor (2 tentativas; reinicia se cair), roda um **teste curto** (zero
   falas = para tudo), roda o jogo, repete as partes que caíram, e marca o fim.
 - **Sincronize para casa a cada 3 min**: o pod sem volume persistente perde tudo no STOP. O vigia só para depois que

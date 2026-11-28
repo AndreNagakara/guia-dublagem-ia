@@ -10,7 +10,7 @@ publicar algo.
 |---|---|---|
 | programa | `speech.cpp` (Windows/Linux, Vulkan) com o GGUF **Q4_K** (`sakasegawa/drama-3-GGUF`, ~21 GB) | **SGLang-Omni** com `fishaudio/drama-3-int4` (oficial, 4 bits) |
 | memória | 16 GB de VRAM + o resto do modelo na RAM (32 GB de RAM ou mais) | 80–96 GB de VRAM |
-| ritmo | ~3 s de máquina por 1 s de fala | dezenas de falas por segundo em lote (`05-pod.md`) |
+| ritmo | ~3 s de máquina por 1 s de fala | ~90 falas aprovadas/min no método completo, ~210/min no simples, numa RTX PRO 6000 (`05-pod.md`) |
 
 Local:
 ```

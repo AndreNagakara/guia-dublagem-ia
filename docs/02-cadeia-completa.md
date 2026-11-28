@@ -45,10 +45,14 @@ O perfil é calculado **uma vez** e guardado. Detalhes por caminho: `03` (OmniVo
 
 ## 5. Gerar
 
-- Várias **tomadas** por fala (sementes diferentes); 3 a 6 é o normal.
+- Várias **tomadas** por fala (sementes diferentes); 3 a 6 é o normal. Melhor ainda, **adaptativo**: gere uma
+  por vez até passar nos juízes, com um teto (6 a 10); a fala fácil sai com uma, e a placa vai para as difíceis.
 - Modelos de voz entoam bem o **fim** de cada pedido: com o Drama 3, gerar **frase a frase** e colar com as pausas
   do ator melhorou entonação e perguntas.
 - Trabalho em lotes **retomáveis**: tomada já gerada não se refaz; cada lote escreve uma linha de "FIM" no registro.
+- **Identidade de cada tomada**: semente estável (`zlib.crc32`) não basta. Registre junto da tomada o que a
+  produziu: id da fala, versão do texto, hash do perfil, modelo e versão, parâmetros, versão do método e número da
+  tomada. Mudou um deles (perfil novo, texto corrigido), refaça **só** as tomadas afetadas, não o jogo inteiro.
 
 ## 6. Julgar e escolher
 
@@ -87,5 +91,7 @@ reinstalado (a loja restaura os arquivos originais).
 ## 11. Auditar o instalado
 
 Abra o pacote instalado e conte: falas com texto que saem dubladas, no original, mudas; sotaque por personagem;
-voz de gênero trocado; falas fora do tempo. As categorias têm de **somar o total**. É aqui que se descobre o
+voz de gênero trocado; falas fora do tempo. Separe "no original **de propósito**" (grunhido, grito, risada) de
+"no original **por falha**" (nenhuma tomada passou): a primeira é decisão, a segunda é pendência. As categorias
+têm de **somar o total**. É aqui que se descobre o
 "esqueci uma região inteira do jogo", não no ouvido do jogador.

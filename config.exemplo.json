@@ -13,7 +13,9 @@
   "caminho": "A-omnivoice-local | B-drama3-local | C-drama3-pod",
   "orcamento": {
     "zero_custo_externo": true,
-    "pod_usd_maximo": 0
+    "pod_usd_maximo": 0,
+    "pod_horas_maximo": 0,
+    "_pod": "teto de gasto e de horas OBRIGATÓRIOS antes de ligar um pod (docs/05-pod.md §4)"
   },
   "geracao": {
     "tomadas_por_fala": 3,
