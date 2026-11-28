@@ -60,7 +60,15 @@ para modelos com acesso restrito, a ferramenta de áudio do motor do jogo (Wwise
   sotaque europeu, voz trocada de gênero, falas fora do tempo. Relate os números.
 - Comece com um piloto pequeno (20–30 falas de um personagem) e só escale depois que a pessoa aprovar de ouvido.
 
-## 6. Ordem de trabalho
+## 6. Juízes: use os prontos
+
+Não reescreva os juízes de qualidade: use o pacote `juizes/` deste repositório (`pip install -r
+requirements-juizes.txt`; `python -m juizes TOMADA.wav --texto "..." --janela S --genero m|f --perfil REF.wav`).
+Cada juiz devolve **aprovado**, **reprovado** ou **inconclusivo** (inconclusivo não reprova). Rode antes
+`python -m unittest discover -s tests` e calibre a porta de "mesma pessoa" com `juizes.regua()` nos trechos do
+ator. Adapte só o que for do jogo (extração, empacotamento). Links e versões: `docs/08-links-e-versoes.md`.
+
+## 7. Ordem de trabalho
 
 Siga `docs/02-cadeia-completa.md`. Para cada etapa, registre no `ESTADO.md`: o que foi feito, onde estão os
 arquivos, os números medidos e o próximo passo.

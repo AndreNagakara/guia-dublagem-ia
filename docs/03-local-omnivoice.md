@@ -8,7 +8,8 @@ com o ator e com menos emoção que no Drama 3, mas roda numa placa doméstica e
 - Python 3.10–3.12 num ambiente separado (venv).
 - PyTorch com GPU: CUDA (NVIDIA) ou ROCm (AMD; no Windows, só placas suportadas pela AMD, ex. RDNA 4).
 - O pacote `omnivoice` (siga a instalação do repositório oficial do OmniVoice) e o ajuste fino em português do
-  Brasil **`edwixx/omnivoice-brpt-v15`** (Hugging Face). Confira a licença dos dois antes de publicar um mod.
+  Brasil **`edwixx/omnivoice-brpt-v15`** (Hugging Face). **Os pesos do OmniVoice são CC-BY-NC (não comercial)**:
+  trate o que sair deste caminho como uso não comercial. Links e versões em `08-links-e-versoes.md`.
 - `faster-whisper` (texto) — na AMD ele não usa a GPU: use o Whisper do próprio PyTorch ou rode na CPU.
 - ffmpeg.
 

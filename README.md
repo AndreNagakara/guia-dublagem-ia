@@ -15,8 +15,8 @@ seu bolso. Você também pode ler e seguir à mão.
 >
 > - Reconstruir os arquivos na máquina do jogador evita redistribuir o áudio do jogo, mas **não dá, sozinho,
 >   autorização** para publicar vozes sintéticas parecidas com as de atores reais. Antes de publicar um mod, leia
->   os termos do jogo, da plataforma de mods e a **licença de cada modelo** (o Drama 3, por exemplo, usa a Fish
->   Audio Community License).
+>   os termos do jogo, da plataforma de mods e a **licença de cada modelo**: os pesos do OmniVoice são
+>   **CC-BY-NC (não comercial)** e o Drama 3 usa a Fish Audio Community License (`docs/08-links-e-versoes.md`).
 > - Não envie gravações de atores para serviços ou máquinas de terceiros sem avaliar se você pode.
 > - **Alternativa sem semelhança com ninguém**: vozes **originais** inventadas pelo modelo a partir de uma
 >   descrição escrita (no Drama 3, `"voice": "none"` + a descrição entre colchetes, ver `docs/04-drama3.md`).
@@ -52,6 +52,8 @@ Detalhes, limites e custos de cada um: [`docs/01-ambiente-e-escolha.md`](docs/01
 | [docs/05-pod.md](docs/05-pod.md) | gerar o máximo de falas por hora paga num pod, e não deixar o pod ligado à toa |
 | [docs/06-qualidade.md](docs/06-qualidade.md) | os juízes automáticos (texto, sotaque, gênero, mesma pessoa) e a matriz de tempo |
 | [docs/07-armadilhas.md](docs/07-armadilhas.md) | os erros que mais custaram tempo, e a regra que nasceu de cada um |
+| [docs/08-links-e-versoes.md](docs/08-links-e-versoes.md) | onde baixar cada modelo e ferramenta, versões testadas e **licenças** |
+| [juizes/](juizes/) | **juízes prontos** em Python (texto, sotaque, tempo, altura, gênero, mesma pessoa), com os três estados; `python -m juizes --ajuda` |
 | [tools/diagnostico.py](tools/diagnostico.py) | examina a máquina e recomenda um caminho (só Python, sem instalar nada) |
 | [config.exemplo.json](config.exemplo.json) | o modelo de configuração que o agente preenche com você |
 

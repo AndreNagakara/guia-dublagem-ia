@@ -13,6 +13,10 @@ eles não decidem (gosto, emoção, "essa voz não é ele").
 
 Guarde no registro o estado e o valor de cada juiz por tomada: é o que permite reauditar depois sem gerar de novo.
 
+**Implementação pronta**: o pacote [`juizes/`](../juizes/) faz tudo isto (texto com palavras críticas, sotaque
+pt-BR × pt-PT, tempo, altura, gênero pela altura ou pela sua probabilidade, mesma pessoa com ECAPA) e devolve os
+três estados. Testes sem modelo em `tests/`. Use-o em vez de reescrever.
+
 ## 1. Texto
 
 Whisper (`large-v3-turbo` com faster-whisper; em AMD, pelo PyTorch) transcreve a tomada; semelhança com o texto

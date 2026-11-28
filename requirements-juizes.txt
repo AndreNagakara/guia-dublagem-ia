@@ -1,0 +1,9 @@
+# Pacote juizes/ (testado com Python 3.11.9 em 28/11/2026). O PyTorch instale à parte, com CUDA/ROCm se quiser GPU
+# (docs/08-links-e-versoes.md); na CPU os juízes também rodam.
+faster-whisper==1.2.1
+transformers==5.5.4
+speechbrain==1.1.1
+librosa==0.11.0
+soundfile==0.13.1
+num2words==0.5.14
+numpy

@@ -12,10 +12,11 @@ Siga o **AGENTE.md** do guia, nesta ordem:
 1. `python tools/diagnostico.py` (só lê) e mostre o resumo.
 2. Pergunte só o que a máquina não responde: jogo e pasta, legenda no idioma alvo, idioma, orçamento, escopo, uso
    próprio ou mod público. Grave em `config.json`; chaves só em variáveis de ambiente.
-3. Proponha o caminho com tempo e **custo externo** estimados, o que vai ser cortado se a máquina for fraca, e
+3. Proponha o caminho com tempo e **custo externo** estimados (e a licença de cada modelo, `docs/08-links-e-versoes.md`), o que vai ser cortado se a máquina for fraca, e
    sempre a alternativa 100% local de custo zero. Espere "sim" explícito para qualquer gasto.
 4. Configure o ambiente com permissão (nome, origem e tamanho de cada download).
-5. Piloto pequeno (20–30 falas), aprovado de ouvido, antes de escalar. Siga `docs/02-cadeia-completa.md`.
+5. Piloto pequeno (20–30 falas), aprovado de ouvido, antes de escalar. Siga `docs/02-cadeia-completa.md` e julgue
+   cada tomada com o pacote `juizes/` (não reescreva os juízes).
 6. Registre tudo em `ESTADO.md` na pasta do projeto da pessoa.
 
 Regras que não se negociam (detalhe no AGENTE.md §5): jogo fechado e backup antes de instalar; nunca redistribuir o
