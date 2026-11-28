@@ -1,0 +1,32 @@
+{
+  "_leia": "Copie para config.json e preencha com o agente. NUNCA coloque chaves aqui: use variaveis de ambiente (HF_TOKEN, chave do pod).",
+  "jogo": {
+    "nome": "",
+    "pasta": "",
+    "motor_audio": "wwise | fmod | unreal-iostore | arquivos-soltos | desconhecido",
+    "tem_legenda_no_idioma_alvo": true,
+    "idioma_do_tempo_e_labios": "en"
+  },
+  "idioma_alvo": "pt-BR",
+  "escopo": "jogo-inteiro | so-cenas | personagens-principais | piloto",
+  "piloto": {"personagem": "", "falas": 30},
+  "caminho": "A-omnivoice-local | B-drama3-local | C-drama3-pod",
+  "orcamento": {
+    "zero_custo_externo": true,
+    "pod_usd_maximo": 0
+  },
+  "geracao": {
+    "tomadas_por_fala": 3,
+    "frase_a_frase": false,
+    "aceleracao_maxima": 1.2,
+    "efeito_pressa": 0.84
+  },
+  "portas": {
+    "texto_min": 0.9,
+    "sotaque_pt_pt_max": 0.2,
+    "sotaque_espanha_max": 0.2,
+    "genero": true,
+    "mesma_pessoa_min": 0.45
+  },
+  "maquina": "preenchido pelo tools/diagnostico.py --json"
+}
