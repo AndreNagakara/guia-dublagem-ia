@@ -27,7 +27,7 @@ seu bolso. Você também pode ler e seguir à mão.
 
 **[Como dublar qualquer jogo em português com IA usando o Claude — curso completo](https://youtu.be/u3hRcFEvgnw)**:
 passo a passo deste guia com o aplicativo do Claude (aba Code), dos requisitos do sistema à auditoria do jogo
-instalado.
+instalado. Em espanhol: [Cómo doblar cualquier juego al español con IA usando Claude](https://youtu.be/X25Syyp-i8E).
 
 ☕ **Cafezinho:** gostou do guia? Apoie com um Pix de qualquer valor (a partir de R$ 1):
 https://livepix.gg/longgrip

@@ -29,12 +29,11 @@ tu bolsillo. También puedes leerla y seguirla a mano.
 
 ## Curso en video
 
-El curso en video en español (esta guía paso a paso con la aplicación de Claude, pestaña Code, desde los requisitos
-del sistema hasta la auditoría del juego instalado) está en preparación; el enlace aparecerá aquí:
+**[Cómo doblar cualquier juego al español con IA usando Claude — curso completo](https://youtu.be/X25Syyp-i8E)**:
+esta guía paso a paso con la aplicación de Claude (pestaña Code), desde los requisitos del sistema hasta la auditoría
+del juego instalado.
 
-<!-- VIDEO_ES -->
-
-Mientras tanto, existe la versión en portugués: https://youtu.be/u3hRcFEvgnw
+Versión en portugués de Brasil: https://youtu.be/u3hRcFEvgnw
 
 ☕ **Apoya con un cafecito:** ¿te gustó la guía? Apoya con un aporte de cualquier monto por LivePix; acepta
 tarjeta de crédito y Open Finance: https://livepix.gg/longgrip
