@@ -21,6 +21,15 @@ seu bolso. Você também pode ler e seguir à mão.
 > - **Alternativa sem semelhança com ninguém**: vozes **originais** inventadas pelo modelo a partir de uma
 >   descrição escrita (no Drama 3, `"voice": "none"` + a descrição entre colchetes, ver `docs/04-drama3.md`).
 
+## Curso em vídeo
+
+**[Como dublar qualquer jogo em português com IA usando o Claude — curso completo](https://youtu.be/u3hRcFEvgnw)**:
+passo a passo deste guia com o aplicativo do Claude (aba Code), dos requisitos do sistema à auditoria do jogo
+instalado.
+
+☕ **Cafezinho:** gostou do guia? Apoie com um Pix de qualquer valor (a partir de R$ 1):
+https://livepix.gg/longgrip
+
 ## Por onde começar
 
 1. Instale o agente de sua preferência e abra esta pasta nele.
