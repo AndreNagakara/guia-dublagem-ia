@@ -1,5 +1,7 @@
 # Guia de dublagem de jogos por IA (pt-BR)
 
+🇪🇸 **Versión en español** (para doblar juegos al español latino): [es/README.md](es/README.md)
+
 Um guia prático para dublar falas de jogos em português do Brasil com vozes geradas por IA, parecidas com as dos
 atores originais. Ele foi escrito a partir de várias dublagens completas de jogos (dezenas de milhares de falas) e
 reúne o que deu certo, o que deu errado e quanto custa cada caminho.

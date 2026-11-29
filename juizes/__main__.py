@@ -8,6 +8,7 @@
   --porta-voz X     porta de mesma pessoa (calibre com a régua do ator; padrão 0,45)
   --nome NOME       nome próprio que tem de aparecer (pode repetir)
   --grito           a fala é grito (o juiz de voz fica inconclusivo)
+  --lingua pt|es    pt = português do Brasil (padrão); es = espanhol latino (CommonAccent + idioma pelo Whisper)
   --json            saída em JSON (uma linha por tomada; bom para registro)
 """
 from __future__ import annotations
@@ -30,6 +31,7 @@ def main(argv=None) -> int:
     ap.add_argument("--porta-voz", type=float, default=0.45)
     ap.add_argument("--nome", action="append", default=[])
     ap.add_argument("--grito", action="store_true")
+    ap.add_argument("--lingua", default="pt", choices=["pt", "es"])
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--ajuda", "-h", "--help", action="store_true")
     a = ap.parse_args(argv)
@@ -39,7 +41,8 @@ def main(argv=None) -> int:
     refs = [carrega_16k(p) for p in a.perfil]
     pior = 0
     for arq in a.tomadas:
-        rs = julga_tomada(carrega_16k(arq), a.texto, a.janela, a.genero, a.ref_hz, refs, a.porta_voz, a.nome, a.grito)
+        rs = julga_tomada(carrega_16k(arq), a.texto, a.janela, a.genero, a.ref_hz, refs, a.porta_voz, a.nome, a.grito,
+                          a.lingua)
         v = veredito(rs)
         pior = max(pior, 1 if v == "reprovado" else 0)
         if a.json:

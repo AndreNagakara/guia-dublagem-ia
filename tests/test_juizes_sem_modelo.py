@@ -60,6 +60,22 @@ class Texto(unittest.TestCase):
         self.assertEqual(silabas("[angry] pão"), 1)
 
 
+class Espanhol(unittest.TestCase):
+    def test_numero_por_extenso_em_espanhol(self):
+        self.assertGreaterEqual(nota("Tengo 16 GB de video.", "Tengo dieciséis GB de video.", "es"), 0.95)
+
+    def test_negacao_em_espanhol_reprova(self):
+        r = julga_transcricao("No vas a pasar de aquí esta noche, guerrero.", "Vas a pasar de aquí esta noche, guerrero.",
+                              lingua="es")
+        self.assertEqual(r.estado, REPROVADO)
+        self.assertIn("no", r.extra["criticas_faltando"])
+
+    def test_frase_certa_em_espanhol(self):
+        r = julga_transcricao("¡Hola, gente! Hoy tenemos 3 juegos nuevos.", "Hola gente, hoy tenemos tres juegos nuevos.",
+                              lingua="es")
+        self.assertEqual(r.estado, APROVADO)
+
+
 class Tempo(unittest.TestCase):
     def test_regra_de_caber(self):
         self.assertAlmostEqual(permitida(2.0), 2.52)
