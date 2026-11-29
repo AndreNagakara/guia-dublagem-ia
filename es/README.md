@@ -36,8 +36,8 @@ del sistema hasta la auditoría del juego instalado) está en preparación; el e
 
 Mientras tanto, existe la versión en portugués: https://youtu.be/u3hRcFEvgnw
 
-☕ **Apoya con un cafecito:** ¿te gustó la guía? Apoya con un aporte de cualquier monto por LivePix (Pix, desde
-R$ 1): https://livepix.gg/longgrip
+☕ **Apoya con un cafecito:** ¿te gustó la guía? Apoya con un aporte de cualquier monto por LivePix; acepta
+tarjeta de crédito y Open Finance: https://livepix.gg/longgrip
 
 ## Por dónde empezar
 
